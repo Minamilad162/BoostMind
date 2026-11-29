@@ -11,7 +11,7 @@ const script=await readFile(new URL('../public/bussinescard/card.js',import.meta
 assert.ok(html.includes('id="download-card"')&&html.includes('download="BoostMind-Bishoy-Samuel.png"'));
 assert.ok(html.indexOf('</main>')<html.indexOf('id="download-card"'));
 assert.ok(html.includes('/bussinescard/BoostMind-Bishoy-Samuel.png?v=3'));
-assert.ok(html.includes('/bussinescard/card.css?v=3')&&html.includes('/bussinescard/card.js?v=3'));
+assert.ok(html.includes('/bussinescard/card.css?v=4')&&html.includes('/bussinescard/card.js?v=4'));
 assert.ok(script.includes('window.visualViewport')&&script.includes('toolbar.offsetHeight'));
 assert.ok(!script.includes('html2canvas')&&!script.includes('toBlob'));
 assert.ok(css.includes('100dvh')&&css.includes('transform:scale(var(--fit-scale))'));
@@ -20,3 +20,14 @@ const png=await readFile(new URL('../public/bussinescard/BoostMind-Bishoy-Samuel
 assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
 assert.ok(png.readUInt32BE(16)>=750&&png.readUInt32BE(20)>=1260);
 console.log('Native browser screenshot and viewport fit: PASS');
+
+assert.ok(html.includes('id="save-picture"')&&html.includes('>Save picture</span>'));
+const pictureLink=html.match(/<a[^>]*id="save-picture"[^>]*>/)?.[0]||'';
+assert.ok(pictureLink.includes('BoostMind-Bishoy-Samuel.png?v=3'));
+assert.ok(pictureLink.includes('target="_blank"')&&!/\sdownload(?:=|\s|>)/.test(pictureLink));
+assert.ok(script.includes("new File([blob], 'BoostMind-Bishoy-Samuel.png'"));
+assert.ok(script.includes('navigator.canShare({ files: [file] })'));
+assert.ok(script.includes('navigator.share({ files: [preparedFile] })'));
+assert.ok(script.includes("error?.name === 'AbortError'"));
+assert.ok(script.includes('window.location.assign(picture.href)'));
+console.log('Native picture sharing and direct PNG fallback: PASS');

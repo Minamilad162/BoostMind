@@ -76,3 +76,10 @@ body{min-height:100svh;min-height:100dvh;padding:max(8px,env(safe-area-inset-top
  .hero-art{height:clamp(118px,34vw,145px)}
  .services{height:70px}
 }
+
+/* v4: native photo sharing is the primary action; the normal file download remains available. */
+.card-toolbar{max-width:100%}
+.download-card.save-picture{background:linear-gradient(115deg,#0748b7,#0879ec);border-color:#0969dd;color:#fff;box-shadow:0 3px 10px #075cc52a}
+.download-card.save-picture svg{color:#fff}
+.download-card.save-picture:active{background:#064bba}
+@media(max-width:350px){.card-toolbar{gap:5px}.download-card{padding:7px 10px;font-size:11px}}

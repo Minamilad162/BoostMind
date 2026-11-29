@@ -7,6 +7,7 @@
   const toolbar = document.querySelector('.card-toolbar');
   const button = document.getElementById('download-card');
   const status = document.getElementById('card-status');
+  const picture = document.getElementById('save-picture');
   if (!shell || !card || !toolbar || !button || !status) return;
   let layoutFrame = 0;
   function fitCard() {
@@ -46,6 +47,42 @@
   scheduleFit();
 
 
-  // Native same-origin download works without a screenshot library or an async
-  // canvas conversion. The generated PNG excludes the download toolbar.
+  // iOS can offer Save Image in its native share sheet when given a PNG File.
+  // Fetch before the tap so navigator.share is called during user activation.
+  // If unavailable/not ready, the normal anchor opens the actual PNG (not a download),
+  // where Safari/Chrome can save it with a long press.
+  if (picture && typeof navigator.share === 'function' &&
+      typeof navigator.canShare === 'function' && typeof File === 'function') {
+    let preparedFile = null;
+    let sharing = false;
+    fetch(picture.href, { credentials: 'same-origin', cache: 'default' })
+      .then(response => {
+        if (!response.ok) throw new Error('Picture unavailable');
+        return response.blob();
+      })
+      .then(blob => {
+        if (blob.type !== 'image/png' || !blob.size) throw new Error('Invalid PNG');
+        const file = new File([blob], 'BoostMind-Bishoy-Samuel.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) preparedFile = file;
+      })
+      .catch(() => { /* The real PNG link is always available as a fallback. */ });
+
+    picture.addEventListener('click', event => {
+      if (sharing) { event.preventDefault(); return; }
+      if (!preparedFile) return;
+      event.preventDefault();
+      sharing = true;
+      const fallback = error => {
+        sharing = false;
+        if (error?.name === 'AbortError') return;
+        // Native share denied or failed: open the actual image, without download.
+        window.location.assign(picture.href);
+      };
+      try {
+        navigator.share({ files: [preparedFile] })
+          .then(() => { sharing = false; }, fallback);
+      } catch (error) { fallback(error); }
+    });
+  }
+  // The second link remains a direct same-origin file download on every device.
 })();
