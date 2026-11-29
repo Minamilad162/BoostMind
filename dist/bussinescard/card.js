@@ -1,21 +1,14 @@
-/* Standalone business-card UI. PNG rendering stays on the user's device. */
+/* Keep the existing card and viewport fit. PNG is a real browser screenshot
+ * generated from the same page at a mobile viewport, not a reconstructed drawing. */
 (() => {
   'use strict';
   const shell = document.querySelector('.card-shell');
   const card = document.querySelector('.business-card');
   const toolbar = document.querySelector('.card-toolbar');
   const button = document.getElementById('download-card');
-  const label = document.getElementById('download-label');
-  const save = document.getElementById('save-card');
   const status = document.getElementById('card-status');
-  if (!shell || !card || !toolbar || !button || !label || !save || !status) return;
-
+  if (!shell || !card || !toolbar || !button || !status) return;
   let layoutFrame = 0;
-  let libraryPromise;
-  let imageUrl;
-  let statusTimer;
-  const fileName = 'BoostMind-Bishoy-Samuel.png';
-
   function fitCard() {
     const viewport = window.visualViewport;
     // Do not fight user pinch-zoom. The document remains scrollable if required.
@@ -52,85 +45,7 @@
   window.addEventListener('load', scheduleFit, { once: true });
   scheduleFit();
 
-  function message(text) {
-    clearTimeout(statusTimer);
-    status.textContent = text;
-    if (text) statusTimer = setTimeout(() => { status.textContent = ''; }, 5500);
-  }
-  function loadRenderer() {
-    if (typeof window.html2canvas === 'function') return Promise.resolve(window.html2canvas);
-    if (!libraryPromise) {
-      libraryPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = '/bussinescard/vendor/html2canvas-1.4.1.min.js';
-        script.async = true;
-        script.onload = () => typeof window.html2canvas === 'function'
-          ? resolve(window.html2canvas) : reject(new Error('Image renderer unavailable'));
-        script.onerror = () => reject(new Error('Could not load image renderer'));
-        document.head.appendChild(script);
-      }).catch(error => { libraryPromise = undefined; throw error; });
-    }
-    return libraryPromise;
-  }
-  async function waitForAssets() {
-    if (document.fonts) await document.fonts.ready;
-    await Promise.all(Array.from(card.querySelectorAll('img'), async img => {
-      if (typeof img.decode === 'function') await img.decode();
-      else if (!img.complete) await new Promise((resolve, reject) => {
-        img.addEventListener('load', resolve, { once: true });
-        img.addEventListener('error', reject, { once: true });
-      });
-      if (!img.naturalWidth) throw new Error('Brand image unavailable');
-    }));
-  }
-  async function createImage() {
-    const render = await loadRenderer();
-    await waitForAssets();
-    const width = card.offsetWidth;
-    const height = card.offsetHeight;
-    const canvas = await render(card, {
-      scale: 3,
-      width,
-      height,
-      backgroundColor: null,
-      logging: false,
-      imageTimeout: 15000,
-      useCORS: false,
-      onclone(clonedDocument) {
-        const clone = clonedDocument.querySelector('.card-shell');
-        clone.style.setProperty('--export-width', width + 'px');
-        clone.classList.add('exporting');
-      }
-    });
-    if (!canvas.width || !canvas.height) throw new Error('Empty image');
-    return new Promise((resolve, reject) => canvas.toBlob(blob => {
-      if (blob && blob.size) resolve(blob);
-      else reject(new Error('PNG conversion failed'));
-    }, 'image/png'));
-  }
-  button.addEventListener('click', async () => {
-    if (button.disabled) return;
-    button.disabled = true;
-    label.textContent = 'Preparing…';
-    try {
-      const blob = await createImage();
-      if (imageUrl) URL.revokeObjectURL(imageUrl);
-      imageUrl = URL.createObjectURL(blob);
-      save.href = imageUrl;
-      save.download = fileName;
-      save.hidden = false;
-      save.click();
-      message('Image ready. Tap Save PNG if the download did not start.');
-    } catch (error) {
-      console.error('[Boost Mind card export]', error);
-      message('Could not prepare the image. Please try again.');
-    } finally {
-      button.disabled = false;
-      label.textContent = 'Download card';
-      scheduleFit();
-    }
-  });
-  window.addEventListener('pagehide', event => {
-    if (!event.persisted && imageUrl) URL.revokeObjectURL(imageUrl);
-  });
+
+  // Native same-origin download works without a screenshot library or an async
+  // canvas conversion. The generated PNG excludes the download toolbar.
 })();

@@ -76,10 +76,3 @@ body{min-height:100svh;min-height:100dvh;padding:max(8px,env(safe-area-inset-top
  .hero-art{height:clamp(118px,34vw,145px)}
  .services{height:70px}
 }
-/* Only the export clone gets these rules: no animation or viewport scaling in PNG. */
-.card-shell.exporting{width:var(--export-width)!important;max-width:none!important}
-.card-shell.exporting .card-slot{width:var(--export-width)!important;height:auto!important;max-width:none!important}
-.card-shell.exporting .business-card{position:relative!important;inset:auto!important;width:var(--export-width)!important;transform:none!important;animation:none!important}
-.card-shell.exporting .floating-object{animation:none!important;transform:rotate(-5deg) skewX(-8deg)!important}
-.card-shell.exporting .orbit-spark{animation:none!important;opacity:1!important}
-.card-shell.exporting .card-toolbar,.card-shell.exporting .card-status{display:none!important}

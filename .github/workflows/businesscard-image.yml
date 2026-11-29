@@ -1,0 +1,45 @@
+name: Render digital business card PNG
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/bussinescard/index.html'
+      - 'public/bussinescard/card.css'
+      - 'public/bussinescard/card.js'
+      - 'public/brand/**'
+      - 'scripts/render-businesscard.mjs'
+      - '.github/workflows/businesscard-image.yml'
+permissions:
+  contents: write
+concurrency:
+  group: render-businesscard-main
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser renderer
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Capture the actual mobile card
+        run: node scripts/render-businesscard.mjs
+      - name: Verify the card
+        run: node tests/businesscard.test.mjs
+      - name: Commit the browser-rendered image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/bussinescard/BoostMind-Bishoy-Samuel.png dist/bussinescard/BoostMind-Bishoy-Samuel.png
+          if git diff --cached --quiet; then
+            echo "Image already current"
+          else
+            git commit -m "chore: refresh browser-rendered digital card PNG"
+            git push origin HEAD:main
+          fi
