@@ -1,0 +1,42 @@
+/* Standalone card. Scoped to this page; no homepage CSS or WebGL dependencies. */
+:root{color-scheme:light;--navy:#071e53;--blue:#075cf6;--cyan:#00cce4;font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{min-height:100%;background:#e0efff}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:radial-gradient(ellipse at 40% 12%,#f4faff 0%,#d6ebff 60%,#a7d8fa 100%);color:var(--navy)}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid #007bff;outline-offset:3px}
+.business-card{width:min(100%,440px);position:relative;isolation:isolate;overflow:hidden;border:2px solid rgba(255,255,255,.94);border-radius:29px;background:radial-gradient(ellipse at 46% 9%,#fbfdff 0%,#f0f7ff 36%,#c3e3ff 100%);box-shadow:0 20px 56px #1769ba3b,0 4px 18px #0a86da26,inset 0 0 24px #fff9;padding:20px 24px 0}
+.back-waves{position:absolute;z-index:-1;inset:26% 0 0;width:100%;height:74%;pointer-events:none}
+.brand{display:flex;align-items:center;flex-direction:column;gap:11px;margin-bottom:15px}.brand a{display:block;width:min(68%,267px)}.brand img{display:block;width:100%;height:auto;object-fit:contain}.brand-rule{width:60px;height:4px;background:linear-gradient(90deg,#085aff,#00d0e4);border-radius:999px}
+.headline{padding:0 12px;position:relative;z-index:2}.headline h1{font-size:clamp(31px,8.4vw,42px);font-weight:900;letter-spacing:-.055em;line-height:.99;margin:0;color:#071d50}.headline h1 span{display:block;color:#075ff8}.headline-rule{display:block;width:105px;height:5px;margin-top:9px;border-radius:999px;background:linear-gradient(90deg,#035bff,#04d3e1);transform:rotate(-4deg);transform-origin:left center}
+.hero-art{position:relative;width:100%;height:clamp(152px,43vw,190px);margin:-1px auto 8px;isolation:isolate;perspective:650px;pointer-events:none}
+.art-halo{position:absolute;inset:-10% 0 -5%;background:radial-gradient(ellipse at 50% 52%,#61caff42 0%,#72baff24 35%,transparent 70%);z-index:-1}
+.art-shadow{position:absolute;left:17%;right:17%;height:16%;bottom:-3%;border-radius:50%;background:#127cd24a;filter:blur(13px)}
+.pedestal{position:absolute;left:50%;transform:translateX(-50%);border-radius:50% / 32%;background:linear-gradient(90deg,#69c8fb 0%,#b4ecff 14%,#097cf3 32%,#005dc6 48%,#00d4fa 63%,#8cddff 83%,#147dd2);box-shadow:0 4px 12px #008ef053,inset 0 -3px 0 #0545ba70,inset 0 3px 3px #ffffffa8;border:1px solid #2fafff9c}
+.pedestal:before{content:"";position:absolute;inset:0 0 auto;height:53%;border-radius:50%;background:linear-gradient(135deg,#e3f9ff,#8ec4fc 60%,#42c6ff);border:1px solid #ecfaffd9;box-shadow:inset 0 -2px 4px #047df045}
+.pedestal-bottom{width:65%;height:20%;bottom:1%}.pedestal-middle{width:57%;height:18%;bottom:7%;z-index:1}.pedestal-middle:after{content:"";position:absolute;height:3px;width:75%;bottom:5px;left:10%;border-radius:99px;background:linear-gradient(90deg,transparent,#f8ffff 30%,#00e9ff 75%,transparent);box-shadow:0 0 8px #09dcff}.pedestal-top{width:49%;height:16%;bottom:13%;z-index:2}
+.floating-object{position:absolute;width:39%;aspect-ratio:1.06;top:4%;left:30.5%;z-index:4;transform:rotate(-5deg) skewX(-8deg);animation:card-float 5.5s ease-in-out infinite;will-change:transform}
+.glass-depth,.glass-face{position:absolute;inset:0;border-radius:22%;border:1.5px solid #e8fbff;overflow:hidden}
+.glass-depth{transform:translate(7px,6px);background:linear-gradient(135deg,#c4eaff,#007bf1 68%,#04bcec);box-shadow:4px 6px 14px #006ed852}
+.glass-face{display:grid;place-items:center;background:linear-gradient(150deg,#f9feffec 0%,#c6e5ffdf 30%,#87d3fdc9 63%,#e7faffef 100%);box-shadow:inset 0 0 7px #fff,inset 3px 3px 5px #f9ffffc9,0 0 14px #23cfff55}
+.glass-face:before{content:"";position:absolute;inset:3px;border:1px solid #fff8;border-radius:inherit;background:linear-gradient(137deg,#fff7,transparent 50%)}
+.glass-face img{position:relative;width:76%;height:auto;filter:drop-shadow(3px 5px 1px #0056b64a) drop-shadow(0 5px 7px #028bda38);transform:skewX(4deg)}
+.orbital{position:absolute;left:50%;top:41%;width:74%;height:32%;border:2px solid #ebffff;border-radius:50%;transform:translate(-50%,-50%) rotate(-17deg);box-shadow:0 0 9px #06bfff,0 0 2px #fff,inset 0 0 4px #04d0ff}
+.orbital-back{z-index:3;border-bottom-color:transparent;clip-path:inset(0 0 48% 0)}.orbital-front{z-index:5;clip-path:inset(48% 0 0 0);border-top-color:transparent}
+.orbit-spark{position:absolute;z-index:6;left:21%;top:49%;height:4px;width:18%;border-radius:999px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(-13deg);box-shadow:0 0 12px #baffff;animation:card-glow 4s ease-in-out infinite}
+.contact{display:grid;gap:6px;position:relative;z-index:2;margin-bottom:1px}
+.name-bar{display:flex;align-items:center;justify-content:center;gap:13px;min-height:48px;border-radius:999px;border:2px solid #fff;background:linear-gradient(105deg,#052465 4%,#064ebc 58%,#00b9f3);box-shadow:0 5px 13px #126fce40,inset 0 1px 4px #aafaff9a;color:white;padding:8px 12px}
+.name-bar h2{font-weight:750;font-size:clamp(21px,5.7vw,27px);letter-spacing:-.035em;margin:0;line-height:1.1;white-space:nowrap}
+.name-icon{display:grid;place-items:center;width:32px;flex:0 0 32px}.name-icon svg{width:23px;height:23px;fill:#fff;stroke-width:1.5}.name-divider{width:1px;height:24px;background:#a1f4ff;flex-shrink:0}
+.contact-row{min-width:0;display:flex;align-items:center;gap:9px;padding:3px 6px 3px 4px;min-height:43px;background:linear-gradient(115deg,#fdfdffed,#eef7ffeb);border:2px solid #fff;border-radius:999px;box-shadow:0 4px 9px #2685cf23,inset 0 1px 3px #fff;transition:box-shadow .2s,translate .2s}
+.contact-row:active{translate:0 1px;box-shadow:0 1px 4px #2685cf22}.contact-main{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.tile{width:43px;height:34px;flex:0 0 43px;border-radius:13px;background:linear-gradient(155deg,#00c2f6,#0672ef 42%,#043280 100%);display:grid;place-items:center;color:white;box-shadow:0 3px 7px #006edb30,inset 0 1px 2px #c6f7ff9e}
+.tile svg{width:21px;height:21px}.row-divider{width:1.5px;height:20px;background:#2995fc;flex:none;border-radius:2px}
+.contact-value{font-size:clamp(10.7px,3.4vw,15.2px);font-weight:650;letter-spacing:-.025em;white-space:nowrap;min-width:0;flex:1}
+.number{font-size:clamp(16px,4.8vw,22px);font-weight:650;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.action{width:30px;height:30px;border-radius:9px;flex:0 0 30px;background:linear-gradient(145deg,#f1fbff,#c6e7ff);border:1px solid #b8ddfa;display:grid;place-items:center;color:#075dfa;box-shadow:0 2px 4px #0a6ec51a}.action svg{width:18px;height:18px}
+.whatsapp{background:linear-gradient(135deg,#3be884,#04b853);border:1px solid #75f7ab;color:#fff;box-shadow:0 0 0 3px #e2faeb}.whatsapp svg{width:21px;height:21px}
+.services{position:relative;margin:1px -24px 0;height:89px;display:flex;align-items:flex-end;color:white}
+.footer-wave{position:absolute;width:100%;height:100%;left:0;bottom:0;z-index:-1}.service-items{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;padding:0 14px 10px;align-items:center}
+.service-items>div{display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:650;line-height:1.2;min-height:38px}.service-items>div+div{border-left:1px solid #38c9f1}.service-items svg{width:22px;height:22px;color:#fff;stroke-width:1.9}
+@keyframes card-float{0%,100%{transform:translateY(0) rotate(-5deg) skewX(-8deg)}50%{transform:translateY(-8px) rotate(-3deg) skewX(-8deg)}}@keyframes card-glow{0%,100%{opacity:.45}50%{opacity:1}}
+@media(min-width:600px){body{padding:24px}.business-card{padding-top:24px}}
+@media(max-width:350px){.business-card{padding:16px 15px 0}.services{margin-inline:-15px}.headline{padding-inline:7px}.contact-row,.contact-main{gap:6px}.tile{width:34px;flex-basis:34px}.action{width:25px;flex-basis:25px;height:25px}.contact-value{font-size:clamp(9.8px,3.3vw,12px)}}
+@media(prefers-reduced-motion:reduce){.floating-object,.orbit-spark{animation:none!important}.contact-row{transition:none}}
