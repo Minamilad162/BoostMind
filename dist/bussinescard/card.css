@@ -40,3 +40,46 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:f
 @media(min-width:600px){body{padding:24px}.business-card{padding-top:24px}}
 @media(max-width:350px){.business-card{padding:16px 15px 0}.services{margin-inline:-15px}.headline{padding-inline:7px}.contact-row,.contact-main{gap:6px}.tile{width:34px;flex-basis:34px}.action{width:25px;flex-basis:25px;height:25px}.contact-value{font-size:clamp(9.8px,3.3vw,12px)}}
 @media(prefers-reduced-motion:reduce){.floating-object,.orbit-spark{animation:none!important}.contact-row{transition:none}}
+
+/* v2: Fit the complete card + download action inside the actual mobile viewport.
+   Keep the original card's proportions and all contact links. */
+body{min-height:100svh;min-height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.card-shell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:440px;min-width:0}
+.card-slot{width:100%;max-width:440px}
+.card-slot>.business-card{width:100%}
+.card-shell.fit-ready .card-slot{position:relative;width:var(--fit-width);height:var(--fit-height);max-width:100%}
+.card-shell.fit-ready .business-card{position:absolute;top:0;left:0;width:var(--natural-width);max-width:none;transform-origin:top left;transform:scale(var(--fit-scale))}
+.card-toolbar{min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.download-card{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 13px;border:1px solid #a9c9ef;border-radius:999px;background:linear-gradient(155deg,#fff,#eef7ff);color:#0a3979;font:600 12px/1.2 Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 3px 10px #0e62b713;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.download-card svg{width:17px;height:17px;color:#0664ee;flex:none}
+.download-card:active{background:#e1f1ff}.download-card:focus-visible{outline:2px solid #0065f8;outline-offset:3px}
+.download-card:disabled{cursor:wait;opacity:.65}
+.download-card[hidden]{display:none!important}
+.card-status{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;width:max-content;max-width:calc(100vw - 24px);margin:0;padding:7px 12px;border-radius:10px;background:#092e64;color:#fff;font-size:11px;line-height:1.4;text-align:center;box-shadow:0 4px 14px #092e6433;pointer-events:none}
+.card-status:empty{display:none}
+@media(max-width:600px) and (max-height:780px){
+ .business-card{padding-top:15px}
+ .brand{gap:8px;margin-bottom:11px}
+ .brand a{width:min(63%,247px)}
+ .headline h1{font-size:clamp(29px,8vw,39px)}
+ .headline-rule{margin-top:7px}
+ .hero-art{height:clamp(132px,38vw,166px);margin-bottom:5px}
+ .contact{gap:5px}
+ .services{height:77px}
+ .service-items{padding-bottom:8px}
+}
+@media(max-width:600px) and (max-height:610px){
+ .card-shell{gap:5px}
+ .business-card{padding-top:12px}
+ .brand{margin-bottom:8px;gap:6px}
+ .headline h1{font-size:clamp(26px,7.5vw,35px)}
+ .hero-art{height:clamp(118px,34vw,145px)}
+ .services{height:70px}
+}
+/* Only the export clone gets these rules: no animation or viewport scaling in PNG. */
+.card-shell.exporting{width:var(--export-width)!important;max-width:none!important}
+.card-shell.exporting .card-slot{width:var(--export-width)!important;height:auto!important;max-width:none!important}
+.card-shell.exporting .business-card{position:relative!important;inset:auto!important;width:var(--export-width)!important;transform:none!important;animation:none!important}
+.card-shell.exporting .floating-object{animation:none!important;transform:rotate(-5deg) skewX(-8deg)!important}
+.card-shell.exporting .orbit-spark{animation:none!important;opacity:1!important}
+.card-shell.exporting .card-toolbar,.card-shell.exporting .card-status{display:none!important}

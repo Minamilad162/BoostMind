@@ -4,3 +4,7 @@
   Cache-Control: no-cache, must-revalidate
 /assets/c4d-scroll-engine.js
   Cache-Control: no-cache, must-revalidate
+/bussinescard
+  Cache-Control: no-cache, must-revalidate
+/bussinescard/*
+  Cache-Control: no-cache, must-revalidate

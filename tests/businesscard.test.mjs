@@ -7,3 +7,16 @@ assert.ok(!html.includes('QR Code')&&!html.includes('Your team, your process')&&
 assert.ok(css.includes('@keyframes card-float')&&css.includes('prefers-reduced-motion'));
 assert.ok(!html.includes('c4d-scroll-engine'));
 console.log('Digital business card: PASS');
+const script=await readFile(new URL('../public/bussinescard/card.js',import.meta.url),'utf8');
+const renderer=await readFile(new URL('../public/bussinescard/vendor/html2canvas-1.4.1.min.js',import.meta.url),'utf8');
+assert.ok(html.includes('id="download-card"') && html.includes('id="save-card"'));
+assert.ok(html.indexOf('</main>')<html.indexOf('id="download-card"'));
+assert.ok(html.includes('/bussinescard/card.css?v=2')&&html.includes('/bussinescard/card.js?v=2'));
+assert.ok(script.includes('window.visualViewport')&&script.includes('toolbar.offsetHeight'));
+assert.ok(script.includes('scale: 3')&&script.includes("'image/png'"));
+assert.ok(script.includes('save.click()')&&script.includes('save.hidden = false'));
+assert.ok(script.includes('onclone(clonedDocument)')&&css.includes('.card-shell.exporting'));
+assert.ok(css.includes('100dvh')&&css.includes('transform:scale(var(--fit-scale))'));
+assert.ok(renderer.includes('html2canvas 1.4.1'));
+assert.doesNotThrow(()=>new Function(script));
+console.log('Business card fit and local PNG export checks: PASS');
